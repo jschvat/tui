@@ -1,0 +1,43 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/moderntui.dir/src/components/button.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/button.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/calendar.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/calendar.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/checkbox.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/checkbox.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/combobox.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/combobox.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/dialog.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/dialog.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/dropdown.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/dropdown.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/label.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/label.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/menu.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/menu.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/panel.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/panel.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/textfield.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/textfield.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/components/window.cpp.o"
+  "CMakeFiles/moderntui.dir/src/components/window.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/core/application.cpp.o"
+  "CMakeFiles/moderntui.dir/src/core/application.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/core/component.cpp.o"
+  "CMakeFiles/moderntui.dir/src/core/component.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/core/event.cpp.o"
+  "CMakeFiles/moderntui.dir/src/core/event.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/core/screen.cpp.o"
+  "CMakeFiles/moderntui.dir/src/core/screen.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/core/terminal.cpp.o"
+  "CMakeFiles/moderntui.dir/src/core/terminal.cpp.o.d"
+  "CMakeFiles/moderntui.dir/src/layouts/layout.cpp.o"
+  "CMakeFiles/moderntui.dir/src/layouts/layout.cpp.o.d"
+  "libmoderntui.a"
+  "libmoderntui.pdb"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/moderntui.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

@@ -1,0 +1,8 @@
+/home/jason/Development/claude/tui/build/CMakeFiles/moderntui.dir
+/home/jason/Development/claude/tui/build/CMakeFiles/demo.dir
+/home/jason/Development/claude/tui/build/CMakeFiles/edit_cache.dir
+/home/jason/Development/claude/tui/build/CMakeFiles/rebuild_cache.dir
+/home/jason/Development/claude/tui/build/CMakeFiles/list_install_components.dir
+/home/jason/Development/claude/tui/build/CMakeFiles/install.dir
+/home/jason/Development/claude/tui/build/CMakeFiles/install/local.dir
+/home/jason/Development/claude/tui/build/CMakeFiles/install/strip.dir
