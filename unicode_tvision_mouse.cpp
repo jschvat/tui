@@ -266,12 +266,12 @@ public:
             horizontal = Unicode::HORIZONTAL;
             vertical = Unicode::VERTICAL;
         } else {
-            topLeft = Unicode::TOP_LEFT;
-            topRight = Unicode::TOP_RIGHT;
-            bottomLeft = Unicode::BOTTOM_LEFT;
-            bottomRight = Unicode::BOTTOM_RIGHT;
-            horizontal = Unicode::HORIZONTAL;
-            vertical = Unicode::VERTICAL;
+            topLeft = Unicode::DOUBLE_TOP_LEFT;
+            topRight = Unicode::DOUBLE_TOP_RIGHT;
+            bottomLeft = Unicode::DOUBLE_BOTTOM_LEFT;
+            bottomRight = Unicode::DOUBLE_BOTTOM_RIGHT;
+            horizontal = Unicode::DOUBLE_HORIZONTAL;
+            vertical = Unicode::DOUBLE_VERTICAL;
         }
         
         // Top border
@@ -321,7 +321,7 @@ class UnicodeWindow {
 public:
     int x, y, w, h;
     std::string title;
-    bool active, dragging, resizing;
+    bool active, dragging, resizing, visible;
     int dragOffsetX, dragOffsetY;
     int moveCount, resizeCount;
     
@@ -329,10 +329,12 @@ public:
     bool wasLeftPressed = false;
     
     UnicodeWindow(int x, int y, int w, int h, const std::string& title)
-        : x(x), y(y), w(w), h(h), title(title), active(false), dragging(false), resizing(false),
+        : x(x), y(y), w(w), h(h), title(title), active(false), dragging(false), resizing(false), visible(true),
           dragOffsetX(0), dragOffsetY(0), moveCount(0), resizeCount(0) {}
     
     void draw(UnicodeBuffer& buffer) {
+        if (!visible) return;
+        
         std::string borderColor, titleBgColor, titleFgColor, contentColor, shadowColor;
         bool heavy = false, rounded = false;
         
@@ -387,11 +389,13 @@ public:
                                   dragging ? " " + Unicode::TRIANGLE_RIGHT + " " + title + " " : 
                                   " " + Unicode::DIAMOND + " " + title + " ";
         
-        int titleLen = std::min((int)displayTitle.length(), w - 6);
-        buffer.drawStringClipped(x + 2, y, displayTitle.substr(0, titleLen), titleFgColor + titleBgColor, x + w - 3);
+        int titleLen = std::min((int)displayTitle.length(), w - 8);
+        buffer.drawStringClipped(x + 2, y, displayTitle.substr(0, titleLen), titleFgColor + titleBgColor, x + w - 4);
         
-        // Close button with proper Unicode X (leave space for border corner)
-        buffer.setCell(x + w - 3, y, Unicode::CLOSE_X, Color::BRIGHT_RED + titleBgColor);
+        // Close button with bracket style [█] with red background
+        buffer.setCell(x + w - 4, y, "[", titleFgColor + titleBgColor);
+        buffer.setCell(x + w - 3, y, Unicode::FULL_BLOCK, Color::BRIGHT_RED + Color::BG_RED);
+        buffer.setCell(x + w - 2, y, "]", titleFgColor + titleBgColor);
         
         // Content area
         for (int row = 1; row < h - 1; row++) {
@@ -427,11 +431,12 @@ public:
     }
     
     bool titleContains(int mx, int my) const {
-        return mx >= x + 1 && mx < x + w - 3 && my == y;
+        return mx >= x + 1 && mx < x + w - 6 && my == y;
     }
     
     bool closeButtonContains(int mx, int my) const {
-        return mx == x + w - 3 && my == y;
+        // Make close button easier to click - entire right portion of title bar
+        return mx >= x + w - 6 && mx <= x + w - 1 && my == y;
     }
     
     bool resizeHandleContains(int mx, int my) const {
@@ -441,13 +446,15 @@ public:
     }
     
     void updateMouse(FastMouseHandler& mouse, int termWidth, int termHeight) {
+        if (!visible) return;
+        
         int mouseX = mouse.getMouseX();
         int mouseY = mouse.getMouseY();
         bool leftPressed = mouse.isLeftButtonPressed();
         
         if (leftPressed && !wasLeftPressed) {
             if (closeButtonContains(mouseX, mouseY)) {
-                active = true;
+                visible = false;
             } else if (resizeHandleContains(mouseX, mouseY)) {
                 active = true;
                 resizing = true;

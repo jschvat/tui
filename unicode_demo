@@ -8,8 +8,8 @@ echo
 echo "Now with authentic Unicode box-drawing!"
 echo
 echo "🎨 UNICODE BOX DRAWING:"
-echo "• ┌┐└┘ corners"
-echo "• ─│ horizontal/vertical lines"
+echo "• ╔╗╚╝ double-line corners"
+echo "• ═║ double horizontal/vertical lines"
 echo "• ▒ shaded blocks for shadows"
 echo "• ◆ diamond cursor"
 echo "• ⬀ resize handle"
@@ -18,7 +18,7 @@ echo
 echo "🖱️ MOUSE CONTROLS:"
 echo "• DRAG title bar: Move window"
 echo "• DRAG ⬀ corner: Resize window"  
-echo "• CLICK ✕: Close button"
+echo "• CLICK [█]: Close button (red block, easier to click)"
 echo "• Diamond cursor tracks mouse"
 echo
 echo "🎯 VISUAL STATES:"
