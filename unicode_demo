@@ -1,0 +1,42 @@
+#!/bin/bash
+
+clear
+echo "=========================================="
+echo "    📺 UNICODE TURBO VISION TUI! 📺"
+echo "=========================================="
+echo
+echo "Now with authentic Unicode box-drawing!"
+echo
+echo "🎨 UNICODE BOX DRAWING:"
+echo "• ┌┐└┘ corners"
+echo "• ─│ horizontal/vertical lines"
+echo "• ▒ shaded blocks for shadows"
+echo "• ◆ diamond cursor"
+echo "• ⬀ resize handle"
+echo "• ✕ close button"
+echo
+echo "🖱️ MOUSE CONTROLS:"
+echo "• DRAG title bar: Move window"
+echo "• DRAG ⬀ corner: Resize window"  
+echo "• CLICK ✕: Close button"
+echo "• Diamond cursor tracks mouse"
+echo
+echo "🎯 VISUAL STATES:"
+echo "• Cyan: Normal window"
+echo "• Bright cyan: Active window"
+echo "• Yellow: Dragging"
+echo "• Magenta: Resizing"
+echo "• Window shadows for depth"
+echo
+echo "✨ UNICODE ADVANTAGES:"
+echo "• Better terminal compatibility"
+echo "• Crisp box-drawing characters"
+echo "• Professional appearance"
+echo "• No ACS character set issues"
+echo
+echo "This uses pure Unicode for maximum compatibility!"
+echo
+echo "Press Enter to experience Unicode TUI..."
+read
+
+./unicode_tvision_mouse
